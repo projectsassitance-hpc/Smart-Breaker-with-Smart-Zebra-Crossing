@@ -1,0 +1,37 @@
+#include <Servo.h>
+
+const int trigPin = 12;
+const int echoPin = 11;
+Servo myServo;
+
+void setup() {
+  pinMode(trigPin, OUTPUT);
+  pinMode(echoPin, INPUT);
+  myServo.attach(6); // Servo motor pin
+
+  Serial.begin(9600);
+}
+
+void loop() {
+  long duration, distance;
+  
+  digitalWrite(trigPin, LOW);
+  delayMicroseconds(2);
+  digitalWrite(trigPin, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(trigPin, LOW);
+  
+  duration = pulseIn(echoPin, HIGH);
+  
+  distance = duration * 0.034 / 2;
+
+  Serial.print("Distance: ");
+  Serial.print(distance);
+  Serial.println(" cm");
+
+  if (distance < 30) { // Adjust this threshold according to your setup
+    myServo.write(90); // Rotate servo to 90 degrees
+    delay(2000); // Wait for 2 seconds
+    myServo.write(0); // Rotate servo to 0 degrees
+  }
+}
